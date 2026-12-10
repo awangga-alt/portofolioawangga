@@ -1,0 +1,2100 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Awangga Kusuma Wardhana — Portofolio Developer &amp; UI/UX</title>
+
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: "#03050a",
+              abyss: "#070c18",
+              neon: {
+                cyan: "#00f0ff",
+                blue: "#0088ff",
+                sky: "#00c3ff",
+              },
+            },
+            fontFamily: {
+              display: ['"Space Grotesk"', "sans-serif"],
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- External Stylesheet (Terpisah) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-obsidian text-slate-200 selection:bg-neon-cyan/30 selection:text-white"
+  >
+    <!-- Top Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Interactive Neon Particle Canvas -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Cursor Neon Spotlight (Desktop only) -->
+    <div id="cursor-spotlight" aria-hidden="true"></div>
+
+    <!-- Decorative Parallax Neon Orbs -->
+    <div
+      class="fixed inset-0 overflow-hidden pointer-events-none z-0"
+      aria-hidden="true"
+    >
+      <div
+        data-parallax="0.12"
+        class="absolute -top-32 -left-32 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-neon-blue/10 blur-[110px]"
+      ></div>
+      <div
+        data-parallax="-0.08"
+        class="absolute top-1/2 -right-32 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-neon-cyan/10 blur-[120px]"
+      ></div>
+      <div
+        data-parallax="0.06"
+        class="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-neon-sky/10 blur-[120px]"
+      ></div>
+    </div>
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <!-- Logo (Klik 5x untuk membuka Admin Tersembunyi) -->
+          <a
+            id="secret-logo-trigger"
+            href="#beranda"
+            class="flex items-center gap-2.5 group select-none"
+          >
+            <div
+              class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon-blue to-neon-cyan p-[1px] shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:shadow-[0_0_24px_rgba(0,240,255,0.7)] transition-shadow"
+            >
+              <div
+                class="w-full h-full bg-obsidian rounded-[11px] flex items-center justify-center font-display font-bold text-neon-cyan text-lg"
+              >
+                A
+              </div>
+            </div>
+            <span
+              class="font-display font-bold text-lg sm:text-xl tracking-tight text-white"
+            >
+              AWANGGA<span class="text-neon-cyan">.</span>
+            </span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav
+            class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+            aria-label="Navigasi Utama"
+          >
+            <a href="#beranda" class="nav-link active">Beranda</a>
+            <a href="#tentang" class="nav-link">Tentang</a>
+            <a href="#keahlian" class="nav-link">Keahlian</a>
+            <a href="#proyek" class="nav-link">Proyek</a>
+            <a href="#galeri" class="nav-link">Galeri</a>
+            <a href="#pengalaman" class="nav-link">Perjalanan</a>
+          </nav>
+
+          <!-- Desktop CTA + Mobile Hamburger -->
+          <div class="flex items-center gap-3">
+            <a
+              href="#kontak"
+              class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-neon text-sm"
+            >
+              <span>Hubungi Saya</span>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
+              </svg>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button
+              id="menu-toggle"
+              type="button"
+              aria-label="Buka Menu"
+              aria-expanded="false"
+              class="md:hidden w-11 h-11 rounded-xl glass-card flex flex-col items-center justify-center gap-1.5 text-neon-cyan focus:outline-none"
+            >
+              <span
+                class="hamburger-line w-5 h-0.5 bg-neon-cyan rounded-full transition-all duration-300"
+              ></span>
+              <span
+                class="hamburger-line w-5 h-0.5 bg-neon-cyan rounded-full transition-all duration-300"
+              ></span>
+              <span
+                class="hamburger-line w-3.5 h-0.5 bg-neon-cyan rounded-full self-end mr-3 transition-all duration-300"
+              ></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Slide-in Drawer -->
+    <div
+      id="mobile-overlay"
+      class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300"
+    ></div>
+    <aside
+      id="mobile-drawer"
+      class="fixed top-0 right-0 bottom-0 w-72 max-w-[82vw] bg-abyss/95 backdrop-blur-xl border-l border-neon-cyan/20 z-50 p-6 flex flex-col justify-between md:hidden"
+    >
+      <div>
+        <div
+          class="flex items-center justify-between pb-6 border-b border-neon-cyan/15"
+        >
+          <span class="font-display font-bold text-lg text-white"
+            >AWANGGA<span class="text-neon-cyan">.</span></span
+          >
+          <button
+            id="menu-close"
+            type="button"
+            aria-label="Tutup Menu"
+            class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-neon-cyan"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-2 mt-6">
+          <a
+            href="#beranda"
+            class="mobile-nav-link px-4 py-3 rounded-xl text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan font-medium transition-colors"
+            >Beranda</a
+          >
+          <a
+            href="#tentang"
+            class="mobile-nav-link px-4 py-3 rounded-xl text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan font-medium transition-colors"
+            >Tentang</a
+          >
+          <a
+            href="#keahlian"
+            class="mobile-nav-link px-4 py-3 rounded-xl text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan font-medium transition-colors"
+            >Keahlian</a
+          >
+          <a
+            href="#proyek"
+            class="mobile-nav-link px-4 py-3 rounded-xl text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan font-medium transition-colors"
+            >Proyek</a
+          >
+          <a
+            href="#galeri"
+            class="mobile-nav-link px-4 py-3 rounded-xl text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan font-medium transition-colors"
+            >Galeri Foto</a
+          >
+          <a
+            href="#pengalaman"
+            class="mobile-nav-link px-4 py-3 rounded-xl text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan font-medium transition-colors"
+            >Perjalanan</a
+          >
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-neon-cyan/15">
+        <a
+          href="#kontak"
+          class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl btn-neon text-sm"
+        >
+          <span>Hubungi Saya</span>
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13 7l5 5m0 0l-5 5m5-5H6"
+            />
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="relative z-10">
+      <!-- ==================== HERO SECTION ==================== -->
+      <section
+        id="beranda"
+        class="min-h-screen flex items-center pt-24 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-6 lg:px-8"
+      >
+        <div
+          class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+        >
+          <!-- Hero Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <div
+              class="reveal reveal-up inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border-neon-cyan/30"
+            >
+              <span class="relative flex h-2.5 w-2.5">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-cyan opacity-75"
+                ></span>
+                <span
+                  class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neon-cyan shadow-[0_0_8px_#00f0ff]"
+                ></span>
+              </span>
+              <span
+                class="text-xs sm:text-sm font-mono text-neon-cyan tracking-wide"
+                >Informatic &bull; Siap Berkolaborasi</span
+              >
+            </div>
+
+            <h1
+              class="reveal reveal-up font-display font-bold hero-title tracking-tight text-white"
+              style="transition-delay: 80ms"
+            >
+              Membangun Solusi Digital <br class="hidden sm:block" />
+              <span class="text-neon-gradient"
+                >Cerdas, Modern &amp; Futuristik.</span
+              >
+            </h1>
+
+            <div
+              class="reveal reveal-up flex items-center gap-2 text-lg sm:text-2xl font-display font-medium text-slate-300 min-h-[2.2rem]"
+              style="transition-delay: 140ms"
+            >
+              <span class="text-neon-blue font-mono">&gt;</span>
+              <span id="typing-text" class="text-white"></span
+              ><span class="typing-cursor" aria-hidden="true"></span>
+            </div>
+
+            <p
+              class="reveal reveal-up text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed"
+              style="transition-delay: 200ms"
+            >
+              Halo, saya
+              <strong class="text-white font-semibold"
+                >Awangga Kusuma Wardhana</strong
+              >. Mahasiswa S1 Informatika di
+              <strong class="text-slate-200"
+                >Universitas Teknologi Yogyakarta (UTY)</strong
+              >
+              yang berfokus pada pengembangan aplikasi mobile (Flutter &amp;
+              Android), web full-stack (PHP &amp; MySQL), desain UI/UX
+              dark-mode, serta eksplorasi AI &amp; jaringan komputer.
+            </p>
+
+            <div
+              class="reveal reveal-up flex flex-wrap items-center gap-4 pt-2"
+              style="transition-delay: 260ms"
+            >
+              <a
+                href="#proyek"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl btn-neon text-sm sm:text-base w-full sm:w-auto"
+              >
+                <span>Lihat 7 Karya Unggulan</span>
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#galeri"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl btn-neon-outline text-sm sm:text-base font-semibold w-full sm:w-auto"
+              >
+                <span>Galeri &amp; Dokumentasi</span>
+                <svg
+                  class="w-4 h-4 text-neon-cyan"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right: Profile Photo + Interactive Code Terminal Card -->
+          <div
+            class="lg:col-span-5 reveal reveal-scale"
+            style="transition-delay: 220ms"
+          >
+            <div
+              class="tilt-card glass-card rounded-2xl p-5 sm:p-6 border border-neon-cyan/25 shadow-[0_0_45px_rgba(0,136,255,0.14)] animate-float"
+            >
+              <!-- Mini Profile Header (Foto bisa diganti lewat Admin Tersembunyi) -->
+              <div
+                class="flex items-center gap-4 pb-4 mb-4 border-b border-neon-cyan/15"
+              >
+                <div
+                  class="w-16 h-16 rounded-2xl profile-ring shrink-0 overflow-hidden"
+                >
+                  <img
+                    src="images/profile-avatar.png"
+                    alt="Foto Profil Awangga Kusuma Wardhana"
+                    class="profile-photo-target w-full h-full object-cover rounded-[13px] bg-obsidian"
+                  />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p
+                    class="font-display font-bold text-white text-base sm:text-lg truncate"
+                  >
+                    Awangga Kusuma Wardhana
+                  </p>
+                  <p class="font-mono text-xs text-neon-cyan truncate">
+                    I'm • Full Stack Developer
+                  </p>
+                  <p class="font-mono text-[11px] text-slate-400 mt-0.5">
+                    wrdhna's.store
+                  </p>
+                </div>
+              </div>
+
+              <!-- Code Body -->
+              <pre
+                class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-300"
+              ><code><span class="text-neon-blue">const</span> <span class="text-neon-cyan">awangga</span> = {
+  <!-- <span class="text-slate-400">kampus</span>: <span class="text-emerald-400">"UTY — Informatika"</span>, -->
+  <span class="text-slate-400">lokasi</span>: <span class="text-emerald-400">"Yogyakarta, ID"</span>,
+  <span class="text-slate-400">keahlian</span>: [
+    <span class="text-emerald-400">"Flutter &amp; Android"</span>,
+    <span class="text-emerald-400">"PHP, MySQL &amp; Web"</span>,
+    <span class="text-emerald-400">"Figma Dark UI/UX"</span>,
+    <span class="text-emerald-400">"Python ML &amp; Networking"</span>
+  ],
+  <span class="text-slate-400">visi</span>: <span class="text-neon-cyan">"Evolving into the next-gen self."</span>
+};</code></pre>
+
+              <!-- Terminal Footer -->
+              <div
+                class="mt-5 pt-4 border-t border-neon-cyan/15 flex items-center justify-between text-xs font-mono"
+              >
+                <div class="flex items-center gap-2 text-neon-cyan">
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span>Status: Open for Projects</span>
+                </div>
+                <span class="text-slate-400">v3.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TENTANG & STATISTIK ==================== -->
+      <section id="tentang" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+          >
+            <!-- Left: Portrait Photo + Bio -->
+            <div class="lg:col-span-6 space-y-5">
+              <span
+                class="reveal reveal-left inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-neon-cyan"
+                >01 // Tentang Saya</span
+              >
+              <h2
+                class="reveal reveal-left font-display font-bold section-title text-white"
+                style="transition-delay: 80ms"
+              >
+                Menggabungkan Rekayasa Kode dengan
+                <span class="text-neon-cyan">Desain Dark-Mode</span>
+              </h2>
+              <p
+                class="reveal reveal-left text-slate-400 leading-relaxed text-base"
+                style="transition-delay: 140ms"
+              >
+                Saya adalah mahasiswa Program Studi Informatika, Fakultas Sains
+                &amp; Teknologi, Universitas Teknologi Yogyakarta (angkatan
+                2023) yang berasal dari Desa Tremes, Wonogiri dan kini
+                berdomisili di Yogyakarta. Saya aktif membangun aplikasi nyata
+                mulai dari layanan publik desa, aplikasi mobile Flutter
+                bertenaga AI, hingga eksplorasi Machine Learning dan simulasi
+                jaringan komputer.
+              </p>
+              <div
+                class="reveal reveal-left grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"
+                style="transition-delay: 200ms"
+              >
+                <div
+                  class="flex items-center gap-3 p-3.5 rounded-xl glass-card"
+                >
+                  <div
+                    class="w-9 h-9 rounded-lg bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan shrink-0"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm font-medium text-slate-200"></span>
+                    UI/UX Design</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-3 p-3.5 rounded-xl glass-card"
+                >
+                  <div
+                    class="w-9 h-9 rounded-lg bg-neon-blue/15 border border-neon-blue/35 flex items-center justify-center text-neon-sky shrink-0"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm font-medium text-slate-200"
+                    >Full-Stack Web &amp; Flutter</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Portrait Showcase + Animated Stats -->
+            <div class="lg:col-span-6 space-y-5">
+              <div
+                class="reveal reveal-scale glass-card rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-5 border border-neon-cyan/25"
+              >
+                <div
+                  class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl profile-ring shrink-0 overflow-hidden"
+                >
+                  <img
+                    src="images/profile-avatar.png"
+                    alt="Portrait Awangga"
+                    class="profile-photo-target w-full h-full object-cover rounded-[13px] bg-obsidian"
+                  />
+                </div>
+                <div class="text-center sm:text-left space-y-1.5">
+                  <span
+                    class="font-mono text-[11px] uppercase tracking-widest text-neon-cyan"
+                    >Profil Singkat</span
+                  >
+                  <h3 class="font-display font-bold text-xl text-white">
+                    Awangga Kusuma Wardhana
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-400">
+                    Mahasiswa Informatika UTY • Fokus Mobile App, Web CMS,
+                    UI/UX, AI &amp; Computer Networking.
+                  </p>
+                  <p class="text-[11px] font-mono text-neon-sky pt-1">
+                    Yogyakarta &bull; Wonogiri, Jawa Tengah
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div
+                  class="reveal reveal-up tilt-card glass-card rounded-2xl p-5 text-center"
+                >
+                  <div
+                    class="font-display font-bold text-3xl sm:text-4xl text-neon-gradient"
+                  >
+                    <span
+                      id="stat-project-count"
+                      class="counter"
+                      data-target="7"
+                      >0</span
+                    >+
+                  </div>
+                  <p
+                    class="mt-1.5 text-xs sm:text-sm text-slate-400 font-medium"
+                  >
+                    Proyek Unggulan
+                  </p>
+                </div>
+                <div
+                  class="reveal reveal-up tilt-card glass-card rounded-2xl p-5 text-center"
+                  style="transition-delay: 80ms"
+                >
+                  <div
+                    class="font-display font-bold text-3xl sm:text-4xl text-neon-gradient"
+                  >
+                    <span class="counter" data-target="15">0</span>+
+                  </div>
+                  <p
+                    class="mt-1.5 text-xs sm:text-sm text-slate-400 font-medium"
+                  >
+                    Teknologi &amp; Tools
+                  </p>
+                </div>
+                <div
+                  class="reveal reveal-up tilt-card glass-card rounded-2xl p-5 text-center"
+                  style="transition-delay: 140ms"
+                >
+                  <div
+                    class="font-display font-bold text-3xl sm:text-4xl text-neon-gradient"
+                  >
+                    #<span class="counter" data-target="3">0</span>
+                  </div>
+                  <p
+                    class="mt-1.5 text-xs sm:text-sm text-slate-400 font-medium"
+                  >
+                    UI/UX
+                  </p>
+                </div>
+                <div
+                  class="reveal reveal-up tilt-card glass-card rounded-2xl p-5 text-center"
+                  style="transition-delay: 200ms"
+                >
+                  <div
+                    class="font-display font-bold text-3xl sm:text-4xl text-neon-gradient"
+                  >
+                    S<span class="counter" data-target="1">0</span>
+                  </div>
+                  <p
+                    class="mt-1.5 text-xs sm:text-sm text-slate-400 font-medium"
+                  >
+                    Informatika UTY
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== KEAHLIAN / TECH STACK ==================== -->
+      <section id="keahlian" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span
+              class="reveal reveal-up inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-neon-cyan"
+              >02 // Keahlian &amp; Tech Stack</span
+            >
+            <h2
+              class="reveal reveal-up font-display font-bold section-title text-white mt-2"
+              style="transition-delay: 80ms"
+            >
+              Keterampilan yang Saya <span class="text-neon-cyan">Kuasai</span>
+            </h2>
+            <p
+              class="reveal reveal-up text-slate-400 mt-3 text-sm sm:text-base"
+              style="transition-delay: 140ms"
+            >
+              Mencakup pengembangan mobile, web full-stack, desain antarmuka
+              UI/UX, data science/machine learning, hingga simulasi jaringan
+              komputer.
+            </p>
+          </div>
+
+          <!-- Skills Grid (Diisi dari script.js) -->
+          <div
+            id="skills-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ==================== PORTOFOLIO PROYEK ==================== -->
+      <section id="proyek" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          >
+            <div>
+              <span
+                class="reveal reveal-left inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-neon-cyan"
+                >03 // Portofolio Pilihan</span
+              >
+              <h2
+                class="reveal reveal-left font-display font-bold section-title text-white mt-2"
+                style="transition-delay: 80ms"
+              >
+                Karya &amp; Proyek <span class="text-neon-cyan">Terbaru</span>
+              </h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div
+              class="reveal reveal-right flex flex-wrap gap-2"
+              role="tablist"
+              aria-label="Filter Proyek"
+            >
+              <button
+                type="button"
+                data-filter="all"
+                class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-neon-cyan text-obsidian font-semibold shadow-[0_0_16px_rgba(0,240,255,0.45)] transition-all"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                data-filter="mobile"
+                class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-neon-cyan transition-all"
+              >
+                Mobile App
+              </button>
+              <button
+                type="button"
+                data-filter="web"
+                class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-neon-cyan transition-all"
+              >
+                Web App
+              </button>
+              <button
+                type="button"
+                data-filter="uiux"
+                class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-neon-cyan transition-all"
+              >
+                UI/UX
+              </button>
+              <button
+                type="button"
+                data-filter="ai"
+                class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-neon-cyan transition-all"
+              >
+                AI / Data
+              </button>
+            </div>
+          </div>
+
+          <!-- Projects Grid -->
+          <div
+            id="projects-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ==================== GALERI FOTO & DOKUMENTASI ==================== -->
+      <section id="galeri" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          >
+            <div>
+              <span
+                class="reveal reveal-left inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-neon-cyan"
+                >04 // Galeri Visual</span
+              >
+              <h2
+                class="reveal reveal-left font-display font-bold section-title text-white mt-2"
+                style="transition-delay: 80ms"
+              >
+                Foto, Sertifikat &amp;
+                <span class="text-neon-cyan">Dokumentasi</span>
+              </h2>
+            </div>
+
+            <!-- Gallery Filter -->
+            <div
+              class="reveal reveal-right flex flex-wrap gap-2"
+              role="tablist"
+              aria-label="Filter Galeri"
+            >
+              <button
+                type="button"
+                data-gallery-filter="all"
+                class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-neon-cyan text-obsidian font-semibold shadow-[0_0_16px_rgba(0,240,255,0.45)] transition-all"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                data-gallery-filter="Dokumentasi"
+                class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-neon-cyan transition-all"
+              >
+                Dokumentasi
+              </button>
+              <button
+                type="button"
+                data-gallery-filter="Sertifikat"
+                class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-neon-cyan transition-all"
+              >
+                Sertifikat
+              </button>
+              <button
+                type="button"
+                data-gallery-filter="UI/UX"
+                class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-neon-cyan transition-all"
+              >
+                UI/UX
+              </button>
+              <button
+                type="button"
+                data-gallery-filter="Kegiatan"
+                class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-neon-cyan transition-all"
+              >
+                Kegiatan
+              </button>
+            </div>
+          </div>
+
+          <!-- Gallery Grid (Terhubung ke Ruang Tambah Foto di Menu Admin Tersembunyi) -->
+          <div
+            id="gallery-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ==================== TIMELINE PENGALAMAN & PENDIDIKAN ==================== -->
+      <section id="pengalaman" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-16">
+            <span
+              class="reveal reveal-up inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-neon-cyan"
+              >05 // Perjalanan &amp; Prestasi</span
+            >
+            <h2
+              class="reveal reveal-up font-display font-bold section-title text-white mt-2"
+              style="transition-delay: 80ms"
+            >
+              Pendidikan, Proyek &amp;
+              <span class="text-neon-cyan">Pencapaian</span>
+            </h2>
+          </div>
+
+          <!-- Timeline Wrapper -->
+          <div id="timeline-section" class="relative pl-8 sm:pl-12 space-y-10">
+            <div class="timeline-track left-3 sm:left-4">
+              <div id="timeline-laser"></div>
+            </div>
+
+            <!-- Timeline 1 -->
+            <div class="reveal reveal-up relative">
+              <div
+                class="absolute -left-[27px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-neon-cyan shadow-[0_0_12px_#00f0ff]"
+              ></div>
+              <div class="glass-card rounded-2xl p-6">
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 mb-2"
+                >
+                  <span
+                    class="font-mono text-xs text-neon-cyan px-3 py-1 rounded-full bg-neon-cyan/10 border border-neon-cyan/25"
+                    >2023 — Sekarang</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >Yogyakarta</span
+                  >
+                </div>
+                <h3
+                  class="font-display font-bold text-lg sm:text-xl text-white"
+                >
+                  S1 Program Studi Informatika
+                </h3>
+                <p class="text-sm text-neon-sky font-medium mt-0.5">
+                  Universitas Teknologi Yogyakarta (UTY) — Fakultas Sains &amp;
+                  Teknologi
+                </p>
+                <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                  Menempuh studi Informatika dengan fokus pada Pengembangan Web
+                  &amp; Mobile, UI/UX Design, Machine Learning (CNN &amp;
+                  Python), serta Simulasi Jaringan Komputer (Cisco Packet
+                  Tracer, GNS3, MikroTik).
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline 2 -->
+            <div
+              class="reveal reveal-up relative"
+              style="transition-delay: 90ms"
+            >
+              <div
+                class="absolute -left-[27px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-neon-cyan shadow-[0_0_12px_#00f0ff]"
+              ></div>
+              <div class="glass-card rounded-2xl p-6">
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 mb-2"
+                >
+                  <span
+                    class="font-mono text-xs text-neon-cyan px-3 py-1 rounded-full bg-neon-cyan/10 border border-neon-cyan/25"
+                    >2026</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >Wonogiri &amp; Yogyakarta</span
+                  >
+                </div>
+                <h3
+                  class="font-display font-bold text-lg sm:text-xl text-white"
+                >
+                  Riset Sistem Layanan Publik Desa Tremes &amp; Ekosistem
+                  Aplikasi
+                </h3>
+                <p class="text-sm text-neon-sky font-medium mt-0.5">
+                  Proposal Penelitian &amp; Pengembangan Produk Mandiri
+                </p>
+                <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                  Merancang aplikasi web Layanan Publik &amp; Pengaduan
+                  Masyarakat Desa Tremes (Waterfall &amp; Black Box Testing),
+                  sekaligus membangun aplikasi mobile Flutter <em>Ceritain</em>,
+                  <em>Surface Attendance</em>, dan custom CMS
+                  <em>awangga_admin</em>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline 3 -->
+            <div
+              class="reveal reveal-up relative"
+              style="transition-delay: 160ms"
+            >
+              <div
+                class="absolute -left-[27px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-neon-blue shadow-[0_0_12px_#0088ff]"
+              ></div>
+              <div class="glass-card rounded-2xl p-6">
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 mb-2"
+                >
+                  <span
+                    class="font-mono text-xs text-neon-sky px-3 py-1 rounded-full bg-neon-blue/15 border border-neon-blue/30"
+                    >2025 — 2026</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >Kompetisi &amp; Komunitas</span
+                  >
+                </div>
+                <h3
+                  class="font-display font-bold text-lg sm:text-xl text-white"
+                >
+                  Juara 3 UI/UX Telkom, Program AI &amp; Liaison Officer
+                </h3>
+                <p class="text-sm text-neon-sky font-medium mt-0.5">
+                  Telkom UI/UX Competition • Hacktiv8 Maju Bareng AI • #JuaraGCP
+                  • #JuaraVibeCoding
+                </p>
+                <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                  Meraih Juara 3 kompetisi desain UI/UX Telkom, aktif mengikuti
+                  program akselerasi AI &amp; Cloud bersama Hacktiv8 serta
+                  Google Cloud, dan bertugas sebagai Liaison Officer (LO) dalam
+                  pendampingan tamu acara.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline 4 -->
+            <div
+              class="reveal reveal-up relative"
+              style="transition-delay: 220ms"
+            >
+              <div
+                class="absolute -left-[27px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-neon-blue shadow-[0_0_12px_#0088ff]"
+              ></div>
+              <div class="glass-card rounded-2xl p-6">
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 mb-2"
+                >
+                  <span
+                    class="font-mono text-xs text-neon-sky px-3 py-1 rounded-full bg-neon-blue/15 border border-neon-blue/30"
+                    >2023</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >Wonogiri, Jawa Tengah</span
+                  >
+                </div>
+                <h3
+                  class="font-display font-bold text-lg sm:text-xl text-white"
+                >
+                  Lulusan Sekolah Menengah Atas (SMA)
+                </h3>
+                <p class="text-sm text-neon-sky font-medium mt-0.5">
+                  Awal Perjalanan Rekayasa Perangkat Lunak
+                </p>
+                <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                  Menyelesaikan pendidikan SMA dan melanjutkan ke jenjang S1
+                  Informatika dengan tekad membangun produk digital yang
+                  bermanfaat luas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== KONTAK INTERAKTIF ==================== -->
+      <section id="kontak" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+          <div
+            class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-neon-cyan/25 relative overflow-hidden"
+          >
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <!-- Contact Info -->
+              <div class="lg:col-span-5 space-y-6">
+                <div>
+                  <span
+                    class="font-mono text-xs sm:text-sm uppercase tracking-widest text-neon-cyan"
+                    >06 // Hubungi Saya</span
+                  >
+                  <h2
+                    class="font-display font-bold section-title text-white mt-2"
+                  >
+                    Mari Wujudkan
+                    <span class="text-neon-cyan">Ide Hebatmu</span>
+                  </h2>
+                  <p
+                    class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed"
+                  >
+                    Tertarik berkolaborasi membangun aplikasi Flutter, website
+                    PHP/MySQL, desain UI/UX Figma, atau proyek teknologi
+                    lainnya? Kirim pesan langsung melalui formulir ini.
+                  </p>
+                </div>
+
+                <!-- Copy Email Box -->
+                <div
+                  class="p-4 rounded-2xl bg-obsidian/70 border border-neon-cyan/20 flex items-center justify-between gap-3"
+                >
+                  <div class="min-w-0">
+                    <p class="text-xs font-mono text-slate-400">
+                      Email Langsung
+                    </p>
+                    <p
+                      id="email-text"
+                      class="text-sm sm:text-base font-medium text-white truncate"
+                    >
+                      awangga628@gmail.com
+                    </p>
+                  </div>
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    class="shrink-0 px-3.5 py-2 rounded-xl bg-neon-cyan/15 hover:bg-neon-cyan/25 border border-neon-cyan/40 text-neon-cyan text-xs font-mono font-semibold transition-all flex items-center gap-1.5"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                      />
+                    </svg>
+                    <span id="copy-label">Salin</span>
+                  </button>
+                </div>
+
+                <!-- Social Links -->
+                <div class="pt-2">
+                  <p class="text-xs font-mono text-slate-400 mb-3">
+                    Temukan Saya di
+                  </p>
+                  <div class="flex flex-wrap gap-3">
+                    <a
+                      href="https://instagram.com/awang_wardhna"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram @awang_wardhna"
+                      class="px-4 h-11 rounded-xl glass-card flex items-center gap-2 text-slate-300 hover:text-neon-cyan hover:border-neon-cyan/60 hover:shadow-[0_0_16px_rgba(0,240,255,0.35)] transition-all text-xs font-mono"
+                    >
+                      <svg
+                        class="w-4 h-4"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 011.25 1.25A1.25 1.25 0 0117.25 8 1.25 1.25 0 0116 6.75a1.25 1.25 0 011.25-1.25M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"
+                        />
+                      </svg>
+                      <span>@awang_wardhna</span>
+                    </a>
+                    <a
+                      href="https://github.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub Awangga"
+                      class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-neon-cyan hover:border-neon-cyan/60 hover:shadow-[0_0_16px_rgba(0,240,255,0.35)] transition-all"
+                    >
+                      <svg
+                        class="w-5 h-5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"
+                        />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://linkedin.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn Awangga"
+                      class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-neon-cyan hover:border-neon-cyan/60 hover:shadow-[0_0_16px_rgba(0,240,255,0.35)] transition-all"
+                    >
+                      <svg
+                        class="w-5 h-5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Form -->
+              <form
+                id="contact-form"
+                class="lg:col-span-7 space-y-4"
+                novalidate
+              >
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      for="name"
+                      class="block text-xs font-mono text-slate-300 mb-1.5"
+                      >Nama Lengkap</label
+                    >
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Budi Santoso"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-neon-cyan/20 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-neon-cyan focus:shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="email"
+                      class="block text-xs font-mono text-slate-300 mb-1.5"
+                      >Alamat Email</label
+                    >
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="budi@perusahaan.com"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-neon-cyan/20 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-neon-cyan focus:shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label
+                    for="subject"
+                    class="block text-xs font-mono text-slate-300 mb-1.5"
+                    >Subjek Proyek</label
+                  >
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    required
+                    placeholder="Pengembangan Aplikasi Flutter / Web / UI/UX"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-neon-cyan/20 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-neon-cyan focus:shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="message"
+                    class="block text-xs font-mono text-slate-300 mb-1.5"
+                    >Pesan</label
+                  >
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Ceritakan singkat tentang kebutuhan proyekmu..."
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-neon-cyan/20 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-neon-cyan focus:shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all resize-none"
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl btn-neon text-sm sm:text-base"
+                >
+                  <span>Kirim Pesan</span>
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                    />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer
+      class="relative z-10 border-t border-neon-cyan/15 py-8 px-4 sm:px-6 lg:px-8"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400"
+      >
+        <p id="secret-footer-trigger" class="select-none cursor-default">
+          &copy; <span id="year">2026</span>
+          <span class="text-white font-semibold">Awangga Kusuma Wardhana</span>.
+          Dibuat dengan presisi &amp; sentuhan biru neon.
+        </p>
+        <p class="font-mono text-neon-cyan/80">Yogyakarta, Indonesia</p>
+      </div>
+    </footer>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Kembali ke atas"
+      class="fixed bottom-6 left-6 sm:left-auto sm:right-6 z-40 w-12 h-12 rounded-2xl btn-neon flex items-center justify-center"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 15l7-7 7 7"
+        />
+      </svg>
+    </button>
+
+    <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+    <div
+      id="project-modal"
+      class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-neon-cyan/40 shadow-[0_0_50px_rgba(0,240,255,0.2)] relative"
+      >
+        <button
+          id="modal-close"
+          type="button"
+          aria-label="Tutup Modal"
+          class="absolute top-5 right-5 z-10 w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-neon-cyan"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX MODAL (GALERI FOTO) ==================== -->
+    <div
+      id="lightbox-modal"
+      class="fixed inset-0 z-[112] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 border border-neon-cyan/40 relative"
+      >
+        <button
+          id="lightbox-close"
+          type="button"
+          aria-label="Tutup Lightbox"
+          class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-obsidian/90 border border-neon-cyan/40 flex items-center justify-center text-slate-200 hover:text-neon-cyan"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+        <div
+          class="rounded-2xl overflow-hidden bg-obsidian border border-neon-cyan/20 flex items-center justify-center max-h-[65vh]"
+        >
+          <img
+            id="lightbox-img"
+            src=""
+            alt="Preview Foto"
+            class="max-h-[65vh] w-auto object-contain"
+          />
+        </div>
+        <div class="mt-4">
+          <span
+            id="lightbox-category"
+            class="font-mono text-xs uppercase tracking-widest text-neon-cyan"
+          ></span>
+          <h3
+            id="lightbox-title"
+            class="font-display font-bold text-xl sm:text-2xl text-white mt-1"
+          ></h3>
+          <p
+            id="lightbox-caption"
+            class="text-sm text-slate-300 mt-1.5 leading-relaxed"
+          ></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div
+      id="admin-login-modal"
+      class="fixed inset-0 z-[115] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-neon-cyan/40 shadow-[0_0_50px_rgba(0,240,255,0.22)] relative"
+      >
+        <button
+          id="login-modal-close"
+          type="button"
+          aria-label="Tutup Login"
+          class="absolute top-5 right-5 w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-neon-cyan"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+
+        <div
+          class="w-12 h-12 rounded-2xl bg-neon-cyan/15 border border-neon-cyan/40 flex items-center justify-center text-neon-cyan mb-4 shadow-[0_0_20px_rgba(0,240,255,0.25)]"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+            />
+          </svg>
+        </div>
+
+        <span class="font-mono text-xs uppercase tracking-widest text-neon-cyan"
+          >Akses Admin Tersembunyi</span
+        >
+        <h3 class="font-display font-bold text-2xl text-white mt-1">
+          Awangga Admin Console
+        </h3>
+        <p class="text-slate-400 text-sm mt-2">
+          Masukkan passcode untuk mengelola Inbox Pesan, mengunggah Foto Profil
+          &amp; Galeri, serta mengatur Cover Proyek.
+        </p>
+
+        <form id="admin-login-form" class="mt-6 space-y-4">
+          <div>
+            <label
+              for="admin-passcode"
+              class="block text-xs font-mono text-slate-300 mb-1.5"
+              >Passcode Admin</label
+            >
+            <input
+              id="admin-passcode"
+              type="password"
+              required
+              placeholder="Masukkan passcode..."
+              class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-neon-cyan/25 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-neon-cyan focus:shadow-[0_0_16px_rgba(0,240,255,0.25)] transition-all"
+            />
+          </div>
+
+          <div
+            class="flex items-center justify-between text-xs bg-obsidian/70 border border-neon-cyan/15 rounded-xl px-3.5 py-2.5"
+          >
+            <span class="text-slate-400 font-mono"
+              >Passcode: <strong class="text-neon-cyan"></strong
+            ></span>
+            <button
+              id="autofill-passcode"
+              type="button"
+              class="text-neon-sky hover:text-neon-cyan font-mono font-semibold underline underline-offset-2"
+            >
+              Isi Otomatis
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-xl btn-neon text-sm flex items-center justify-center gap-2"
+          >
+            <span>Masuk Admin Console</span>
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== DELETE CONFIRM MODAL ==================== -->
+    <div
+      id="delete-confirm-modal"
+      class="fixed inset-0 z-[130] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+    >
+      <div
+        class="glass-card rounded-3xl max-w-sm w-full p-6 border border-rose-500/40 shadow-[0_0_40px_rgba(244,63,94,0.2)]"
+      >
+        <div
+          class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-rose-400 mb-4"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+            />
+          </svg>
+        </div>
+        <h3
+          id="delete-modal-title"
+          class="font-display font-bold text-lg text-white"
+        >
+          Hapus Item Ini?
+        </h3>
+        <p id="delete-modal-desc" class="text-slate-400 text-sm mt-1.5">
+          Tindakan ini tidak dapat dibatalkan.
+        </p>
+        <div class="mt-6 flex items-center justify-end gap-3">
+          <button
+            id="cancel-delete-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl btn-neon-outline text-xs font-semibold"
+          >
+            Batal
+          </button>
+          <button
+            id="confirm-delete-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold shadow-[0_0_18px_rgba(244,63,94,0.45)] transition-all"
+          >
+            Ya, Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HIDDEN ADMIN CONSOLE (3 TABS: INBOX, FOTO/GALERI, PROYEK) ==================== -->
+    <section
+      id="backend-dashboard"
+      class="fixed inset-0 z-[105] hidden flex-col bg-obsidian/98 backdrop-blur-2xl overflow-hidden"
+    >
+      <!-- Dashboard Header -->
+      <header
+        class="shrink-0 border-b border-neon-cyan/20 bg-abyss/90 px-4 sm:px-6 lg:px-8 py-3.5"
+      >
+        <div
+          class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon-blue to-neon-cyan p-[1px] shadow-[0_0_15px_rgba(0,240,255,0.4)]"
+            >
+              <div
+                class="w-full h-full bg-obsidian rounded-[11px] flex items-center justify-center font-display font-bold text-neon-cyan"
+              >
+                A
+              </div>
+            </div>
+            <div>
+              <h2
+                class="font-display font-bold text-base sm:text-lg text-white leading-tight"
+              >
+                Awangga <span class="text-neon-cyan">&bull;</span> Hidden Admin
+                Console
+              </h2>
+              <p class="font-mono text-[11px] text-neon-cyan/80">
+                Penyimpanan Lokal Otomatis (Offline &amp; Online Ready)
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="backup-json-btn"
+              type="button"
+              class="px-3 py-2 rounded-xl btn-neon-outline text-xs font-mono font-medium"
+            >
+              Backup JSON
+            </button>
+            <label
+              class="cursor-pointer px-3 py-2 rounded-xl btn-neon-outline text-xs font-mono font-medium"
+            >
+              Restore JSON
+              <input
+                id="restore-json-input"
+                type="file"
+                accept=".json"
+                class="hidden"
+              />
+            </label>
+            <button
+              id="back-to-portfolio-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl btn-neon text-xs inline-flex items-center gap-1.5"
+            >
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                />
+              </svg>
+              <span>Lihat Portofolio</span>
+            </button>
+            <button
+              id="logout-admin-btn"
+              type="button"
+              title="Kunci Admin"
+              class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-400 transition-all"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="max-w-7xl mx-auto mt-3.5 flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-admin-tab="inbox"
+            class="admin-tab-btn active px-4 py-2 rounded-xl text-xs font-mono border border-neon-cyan/25 transition-all"
+          >
+            1. Inbox Pesan
+          </button>
+          <button
+            type="button"
+            data-admin-tab="photos"
+            class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-mono glass-card text-slate-300 hover:text-neon-cyan transition-all"
+          >
+            2. Kelola Foto &amp; Galeri (Upload Foto)
+          </button>
+          <button
+            type="button"
+            data-admin-tab="projects"
+            class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-mono glass-card text-slate-300 hover:text-neon-cyan transition-all"
+          >
+            3. Kelola Proyek &amp; Cover
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Body -->
+      <div class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div class="max-w-7xl mx-auto space-y-5">
+          <!-- Summary Stats Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="glass-card rounded-2xl p-4">
+              <p class="text-xs font-mono text-slate-400">Total Pesan</p>
+              <p
+                id="stat-total"
+                class="font-display font-bold text-2xl sm:text-3xl text-white mt-1"
+              >
+                0
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-neon-cyan/35">
+              <p class="text-xs font-mono text-neon-cyan">Belum Dibaca</p>
+              <p
+                id="stat-unread"
+                class="font-display font-bold text-2xl sm:text-3xl text-neon-cyan mt-1"
+              >
+                0
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <p class="text-xs font-mono text-amber-400">Berbintang</p>
+              <p
+                id="stat-starred"
+                class="font-display font-bold text-2xl sm:text-3xl text-amber-400 mt-1"
+              >
+                0
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <p class="text-xs font-mono text-neon-sky">Foto di Galeri</p>
+              <p
+                id="stat-gallery-count"
+                class="font-display font-bold text-2xl sm:text-3xl text-neon-sky mt-1"
+              >
+                0
+              </p>
+            </div>
+          </div>
+
+          <!-- ==================== TAB 1: INBOX PESAN ==================== -->
+          <div id="admin-panel-inbox" class="admin-tab-panel space-y-4">
+            <div
+              class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between"
+            >
+              <div class="relative flex-1">
+                <svg
+                  class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+                <input
+                  id="inbox-search"
+                  type="text"
+                  placeholder="Cari nama, email, subjek, atau isi pesan..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian/80 border border-neon-cyan/20 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-neon-cyan transition-all"
+                />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    data-inbox-filter="all"
+                    class="inbox-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-neon-cyan text-obsidian font-bold"
+                  >
+                    Semua
+                  </button>
+                  <button
+                    type="button"
+                    data-inbox-filter="unread"
+                    class="inbox-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono glass-card text-slate-300"
+                  >
+                    Belum Dibaca
+                  </button>
+                  <button
+                    type="button"
+                    data-inbox-filter="read"
+                    class="inbox-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono glass-card text-slate-300"
+                  >
+                    Dibaca
+                  </button>
+                  <button
+                    type="button"
+                    data-inbox-filter="starred"
+                    class="inbox-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono glass-card text-slate-300"
+                  >
+                    Berbintang
+                  </button>
+                </div>
+                <select
+                  id="inbox-sort"
+                  aria-label="Urutkan"
+                  class="px-3 py-1.5 rounded-lg bg-obsidian/90 border border-neon-cyan/25 text-xs font-mono text-slate-200"
+                >
+                  <option value="newest">Terbaru</option>
+                  <option value="oldest">Terlama</option>
+                </select>
+                <button
+                  id="simulate-msg-btn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg btn-neon-outline text-xs font-mono text-neon-cyan"
+                >
+                  + Simulasi
+                </button>
+                <button
+                  id="export-csv-btn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg btn-neon-outline text-xs font-mono"
+                >
+                  Export CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[420px]">
+              <div
+                id="inbox-list-panel"
+                class="lg:col-span-5 glass-card rounded-2xl overflow-hidden flex flex-col max-h-[58vh]"
+              >
+                <div
+                  class="px-4 py-3 border-b border-neon-cyan/15 flex items-center justify-between text-xs font-mono text-slate-400"
+                >
+                  <span>Daftar Pesan Masuk</span>
+                  <span id="inbox-count-label">0 pesan</span>
+                </div>
+                <div
+                  id="inbox-list"
+                  class="flex-1 overflow-y-auto divide-y divide-neon-cyan/10"
+                ></div>
+              </div>
+
+              <div
+                id="inbox-detail-panel"
+                class="hidden lg:flex lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex-col justify-between max-h-[58vh] overflow-y-auto"
+              >
+                <div
+                  id="inbox-detail-content"
+                  class="h-full flex flex-col"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB 2: RUANG KELOLA FOTO & GALERI ==================== -->
+          <div id="admin-panel-photos" class="admin-tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Ganti Foto Profil Utama -->
+              <div
+                class="lg:col-span-4 glass-card rounded-2xl p-5 border border-neon-cyan/25 flex flex-col justify-between space-y-4"
+              >
+                <div>
+                  <span
+                    class="font-mono text-xs uppercase tracking-widest text-neon-cyan"
+                    >Foto Profil Utama</span
+                  >
+                  <h3 class="font-display font-bold text-lg text-white mt-1">
+                    Avatar Hero &amp; Tentang
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-1">
+                    Unggah fotomu sendiri. Gambar otomatis dikompresi halus agar
+                    ringan dan langsung tampil di halaman utama.
+                  </p>
+                </div>
+
+                <div class="flex flex-col items-center py-2">
+                  <div
+                    class="w-36 h-36 rounded-2xl profile-ring overflow-hidden"
+                  >
+                    <img
+                      id="admin-profile-preview"
+                      src="images/profile-avatar.png"
+                      alt="Preview Profil"
+                      class="w-full h-full object-cover rounded-[13px] bg-obsidian"
+                    />
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2.5">
+                  <label
+                    class="cursor-pointer w-full py-3 rounded-xl btn-neon text-xs text-center"
+                  >
+                    Pilih &amp; Unggah Foto Profil Baru
+                    <input
+                      id="profile-photo-input"
+                      type="file"
+                      accept="image/*"
+                      class="hidden"
+                    />
+                  </label>
+                  <button
+                    id="reset-profile-photo-btn"
+                    type="button"
+                    class="w-full py-2.5 rounded-xl btn-neon-outline text-xs font-mono"
+                  >
+                    Reset ke Avatar Default
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tambah Foto Baru ke Galeri Portofolio -->
+              <div
+                class="lg:col-span-8 glass-card rounded-2xl p-5 border border-neon-cyan/25"
+              >
+                <span
+                  class="font-mono text-xs uppercase tracking-widest text-neon-cyan"
+                  >Ruang Tambah Foto Galeri</span
+                >
+                <h3 class="font-display font-bold text-lg text-white mt-1">
+                  Tambahkan Foto Baru ke Halaman Portofolio
+                </h3>
+
+                <form id="add-gallery-form" class="mt-4 space-y-4">
+                  <label
+                    id="gallery-dropzone"
+                    class="upload-dropzone rounded-2xl p-5 flex flex-col items-center justify-center text-center cursor-pointer block"
+                  >
+                    <svg
+                      class="w-8 h-8 text-neon-cyan mb-2"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                      />
+                    </svg>
+                    <span class="text-sm font-semibold text-white"
+                      >Klik untuk pilih foto atau seret gambar ke sini</span
+                    >
+                    <span class="text-xs font-mono text-slate-400 mt-1"
+                      >Mendukung JPG, PNG, WebP (Auto-Kompresi HD)</span
+                    >
+                    <input
+                      id="gallery-file-input"
+                      type="file"
+                      accept="image/*"
+                      class="hidden"
+                    />
+                  </label>
+
+                  <div
+                    id="gallery-upload-preview-wrap"
+                    class="hidden rounded-2xl overflow-hidden border border-neon-cyan/35 bg-obsidian p-2"
+                  >
+                    <img
+                      id="gallery-upload-preview"
+                      src=""
+                      alt="Preview Upload"
+                      class="max-h-48 mx-auto rounded-xl object-contain"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label
+                        for="gallery-title-input"
+                        class="block text-xs font-mono text-slate-300 mb-1"
+                        >Judul Foto</label
+                      >
+                      <input
+                        id="gallery-title-input"
+                        type="text"
+                        required
+                        placeholder="Contoh: Sertifikat Juara 3 UI/UX Telkom"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-neon-cyan/25 text-white text-sm focus:outline-none focus:border-neon-cyan"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        for="gallery-category-input"
+                        class="block text-xs font-mono text-slate-300 mb-1"
+                        >Kategori</label
+                      >
+                      <select
+                        id="gallery-category-input"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-neon-cyan/25 text-white text-sm focus:outline-none focus:border-neon-cyan"
+                      >
+                        <option value="Dokumentasi">Dokumentasi</option>
+                        <option value="Sertifikat">Sertifikat</option>
+                        <option value="UI/UX">UI/UX</option>
+                        <option value="Kegiatan">Kegiatan</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      for="gallery-caption-input"
+                      class="block text-xs font-mono text-slate-300 mb-1"
+                      >Keterangan Singkat</label
+                    >
+                    <textarea
+                      id="gallery-caption-input"
+                      rows="2"
+                      placeholder="Deskripsi singkat mengenai foto atau pencapaian ini..."
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-neon-cyan/25 text-white text-sm focus:outline-none focus:border-neon-cyan resize-none"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="px-6 py-3 rounded-xl btn-neon text-xs sm:text-sm"
+                  >
+                    Simpan Foto ke Galeri Portofolio
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Daftar Foto yang Sudah Ada di Galeri -->
+            <div class="glass-card rounded-2xl p-5 border border-neon-cyan/20">
+              <h3 class="font-display font-bold text-base text-white mb-4">
+                Daftar Foto Aktif di Galeri
+              </h3>
+              <div
+                id="admin-gallery-list"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              ></div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB 3: KELOLA PROYEK & COVER FOTO ==================== -->
+          <div
+            id="admin-panel-projects"
+            class="admin-tab-panel hidden space-y-6"
+          >
+            <!-- Tambah Proyek Baru -->
+            <div class="glass-card rounded-2xl p-5 border border-neon-cyan/25">
+              <span
+                class="font-mono text-xs uppercase tracking-widest text-neon-cyan"
+                >Tambah Karya Baru</span
+              >
+              <h3 class="font-display font-bold text-lg text-white mt-1">
+                Tambah Proyek beserta Foto Cover
+              </h3>
+
+              <form id="add-project-form" class="mt-4 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  <div>
+                    <label
+                      for="proj-title-input"
+                      class="block text-xs font-mono text-slate-300 mb-1"
+                      >Nama Proyek</label
+                    >
+                    <input
+                      id="proj-title-input"
+                      type="text"
+                      required
+                      placeholder="Contoh: Aplikasi Monitoring IoT"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-neon-cyan/25 text-white text-sm focus:outline-none focus:border-neon-cyan"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="proj-category-input"
+                      class="block text-xs font-mono text-slate-300 mb-1"
+                      >Kategori</label
+                    >
+                    <select
+                      id="proj-category-input"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-neon-cyan/25 text-white text-sm focus:outline-none focus:border-neon-cyan"
+                    >
+                      <option value="mobile">Mobile App</option>
+                      <option value="web">Web App</option>
+                      <option value="uiux">UI/UX</option>
+                      <option value="ai">AI / Data</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="proj-tags-input"
+                      class="block text-xs font-mono text-slate-300 mb-1"
+                      >Tech Stack (pisahkan koma)</label
+                    >
+                    <input
+                      id="proj-tags-input"
+                      type="text"
+                      placeholder="Flutter, PHP, MySQL"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-neon-cyan/25 text-white text-sm focus:outline-none focus:border-neon-cyan"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="proj-desc-input"
+                    class="block text-xs font-mono text-slate-300 mb-1"
+                    >Deskripsi Proyek</label
+                  >
+                  <textarea
+                    id="proj-desc-input"
+                    rows="2"
+                    required
+                    placeholder="Jelaskan secara singkat fitur dan tujuan proyek ini..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-neon-cyan/25 text-white text-sm focus:outline-none focus:border-neon-cyan resize-none"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <label
+                    class="cursor-pointer px-4 py-2.5 rounded-xl btn-neon-outline text-xs font-mono text-neon-cyan"
+                  >
+                    + Pilih Foto Cover Proyek
+                    <input
+                      id="new-project-file-input"
+                      type="file"
+                      accept="image/*"
+                      class="hidden"
+                    />
+                  </label>
+                  <button
+                    type="submit"
+                    class="px-6 py-2.5 rounded-xl btn-neon text-xs sm:text-sm"
+                  >
+                    Tambahkan Proyek
+                  </button>
+                </div>
+
+                <div
+                  id="new-project-preview-wrap"
+                  class="hidden rounded-xl overflow-hidden border border-neon-cyan/30 bg-obsidian p-2 max-w-xs"
+                >
+                  <img
+                    id="new-project-preview"
+                    src=""
+                    alt="Preview Cover Proyek"
+                    class="w-full h-32 object-cover rounded-lg"
+                  />
+                </div>
+              </form>
+            </div>
+
+            <!-- Daftar Proyek untuk Ganti Foto Cover -->
+            <div class="glass-card rounded-2xl p-5 border border-neon-cyan/20">
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 mb-4"
+              >
+                <div>
+                  <h3 class="font-display font-bold text-base text-white">
+                    Ganti Gambar Cover Proyek yang Ada
+                  </h3>
+                  <p class="text-xs text-slate-400">
+                    Klik "Ganti Foto" untuk mengganti ilustrasi default dengan
+                    screenshot asli aplikasimu.
+                  </p>
+                </div>
+                <button
+                  id="reset-projects-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl btn-neon-outline text-xs font-mono"
+                >
+                  Reset Proyek Bawaan
+                </button>
+              </div>
+              <div id="admin-projects-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Supabase JS SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- External JavaScript (Terpisah) -->
+    <script src="script.js"></script>
+  </body>
+</html>
